@@ -149,6 +149,11 @@ button{font:inherit;cursor:pointer}
 </style>
 <script>try{var t=localStorage.getItem("ob-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="robots" content="noindex">
+<style id="titelschrift">/* Titel als Bild in Hatton Semibold (Canva), Farbe kommt aus der Seite */
+.ht{display:inline-block;vertical-align:top;max-width:100%;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;background:currentColor;-webkit-mask:var(--t) 0 0/100% 100% no-repeat;mask:var(--t) 0 0/100% 100% no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+.hs{word-spacing:.12em}
+.ht-impressum{--t:url(../titel/impressum.png);width:5.185em;aspect-ratio:6.647/1.237}
+</style>
 </head>
 <body>
 <main>
@@ -157,7 +162,7 @@ button{font:inherit;cursor:pointer}
       <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
     </button></div>
   <a class="backlink" href="/">← Zur STEPS-Übersicht</a>
-  <div class="title-big">Impressum</div>
+  <div class="title-big"><span class="ht ht-impressum">Impressum</span></div>
   <div class="legal">
     <p class="muted small">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
     <div class="box">
