@@ -154,6 +154,11 @@ button{font:inherit;cursor:pointer}
 .hs{word-spacing:.12em}
 .ht-impressum{--t:url(../titel/impressum.png);width:5.185em;aspect-ratio:6.647/1.237}
 </style>
+<style id="untertitelschrift">/* Untertitel in Glock Grotesk Medium (Wortbilder aus Canva), Farbe kommt aus der Seite */
+.lead,.cname,.yt-title,.legal h2{font-family:Poppins,system-ui,sans-serif;font-weight:500;word-spacing:.14em}
+.us{--k:0.9em;display:inline-block;position:relative;overflow:hidden;white-space:nowrap;text-indent:101%;letter-spacing:0;width:calc(var(--w)*var(--k)/72);height:calc(1.56*var(--k));margin:calc(-.45*var(--k)) 0 calc(-.2*var(--k));vertical-align:calc(-.16*var(--k))}
+.us::before{content:"";position:absolute;inset:0;background:currentColor;-webkit-mask:url(../titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(2204*var(--k)/72) no-repeat;mask:url(../titel/untertitel.png) calc(var(--x)*var(--k)/-72) calc(var(--y)*var(--k)/-72)/calc(1400*var(--k)/72) calc(2204*var(--k)/72) no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact;forced-color-adjust:none}
+</style>
 </head>
 <body>
 <main>
@@ -205,5 +210,11 @@ button{font:inherit;cursor:pointer}
   sync();
 })();
 </script>
+<script>/* Untertitel als Wortbilder in Glock Grotesk Medium (Canva). Fehlt ein Wort im Bild, bleibt der ganze Text in Poppins. */
+{const W={"Verantwortliche":[0,0,791],"Verantwortlich":[0,116,736],"evangelischer":[0,232,663],"Speicherung":[667,232,609],"Schriftarten":[0,348,600],"ONBOARDING":[604,348,567],"Gemeinden":[0,464,549],"Ergebnisse":[553,464,528],"Einführung":[0,580,524],"Unterlagen":[528,580,521],"Sicherung":[0,696,495],"WhatsApp":[499,696,489],"Websites":[0,812,460],"Lippstadt":[464,812,449],"DISCOVER":[917,812,445],"nächster":[0,928,418],"Browser":[422,928,411],"YouTube":[837,928,403],"anderen":[0,1044,397],"Schritt?":[401,1044,394],"Mission":[799,1044,371],"deinem":[0,1160,368],"Haftung":[372,1160,360],"Hosting":[736,1160,358],"Kontakt":[0,1276,349],"Dienste":[353,1276,347],"Inland-":[704,1276,337],"GitHub":[1045,1276,330],"Besuch":[0,1392,328],"Google":[332,1392,328],"deiner":[664,1392,328],"Videos":[996,1392,326],"Rechte":[0,1508,316],"Kirche":[320,1508,314],"planen":[638,1508,311],"Freier":[953,1508,309],"BASIC":[0,1624,290],"Inhalt":[294,1624,279],"STEPS":[577,1624,272],"Pages":[853,1624,270],"Deine":[1127,1624,263],"Stelle":[0,1740,262],"Drive":[266,1740,249],"Links":[519,1740,248],"Texte":[771,1740,246],"Bund":[1021,1740,234],"über":[0,1856,231],"KdöR":[235,1856,227],"dein":[466,1856,219],"Was":[689,1856,214],"PDF-":[907,1856,188],"den":[1099,1856,177],"FeG":[0,1972,174],"bei":[178,1972,164],"die":[346,1972,163],"von":[513,1972,163],"für":[680,1972,148],"ist":[832,1972,128],"KI-":[964,1972,127],"10.":[1095,1972,123],"zu":[1222,1972,107],"in":[0,2088,100],"11.":[104,2088,96],"8.":[204,2088,84],"4.":[292,2088,83],"2.":[379,2088,82],"3.":[465,2088,80],"5.":[549,2088,80],"6.":[633,2088,76],"7.":[713,2088,76],"9.":[793,2088,76],"1.":[873,2088,57]},S=".lead,.cname,.yt-title,.legal h2",ok=t=>t in W||!/[\p{L}\p{N}]/u.test(t),teile=s=>s.split(/(\s+)|(?<=[-\/])(?=\S)/).filter(Boolean);
+const eins=e=>{const n=[...e.childNodes].filter(k=>k.nodeType===3&&/\S/.test(k.data));if(!n.length||!n.every(k=>teile(k.data).every(ok)))return;
+n.filter(k=>teile(k.data).some(t=>t in W)).forEach(k=>{const f=document.createDocumentFragment();teile(k.data).forEach(t=>{const w=W[t];if(!w)return f.append(t);const s=document.createElement("wort-bild");s.className="us";s.textContent=t;s.style.cssText="--x:"+w[0]+";--y:"+w[1]+";--w:"+w[2];f.append(s)});k.replaceWith(f)})};
+window.untertitel=()=>document.querySelectorAll(S).forEach(eins);untertitel();
+new MutationObserver(untertitel).observe(document.body,{childList:true,subtree:true,characterData:true})}</script>
 </body>
 </html>
